@@ -1,0 +1,408 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: #3b82f6;
+    --primary-foreground: #ffffff;
+    --primary-hover: #2563eb;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --secondary-hover: #e2e8f0;
+    --tertiary: #16a34a;
+    --tertiary-foreground: #ffffff;
+    --quaternary: #ef4444;
+    --quaternary-foreground: #ffffff;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: #60a5fa;
+    --primary-foreground: #0f172a;
+    --primary-hover: #3b82f6;
+    --secondary: #334155;
+    --secondary-foreground: #ffffff;
+    --secondary-hover: #475569;
+    --tertiary: #22c55e;
+    --tertiary-foreground: #ffffff;
+    --quaternary: #ef4444;
+    --quaternary-foreground: #ffffff;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: hidden;
+  }
+  html {
+    overflow-x: hidden;
+  }
+}
+
+/* Custom styles for Swiper Pagination Dots */
+.swiper-pagination-bullet {
+  width: 12px !important;
+  height: 12px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 50% !important;
+  opacity: 1 !important;
+  transition: all 0.3s ease !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  margin: 0 6px !important;
+}
+
+.swiper-pagination-bullet:hover {
+  background: rgba(255, 255, 255, 0.8) !important;
+  transform: scale(1.2) !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15) !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #fff !important;
+  transform: scale(1.3) !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+  border: 2px solid rgba(59, 130, 246, 0.5) !important;
+}
+
+/* Estilização do container das dots */
+.swiper-pagination {
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+/* Dots para carousels com fundo escuro (como banners) */
+.swiper-custom-arrows .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border: 2px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+.swiper-custom-arrows .swiper-pagination-bullet:hover {
+  background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.swiper-custom-arrows .swiper-pagination-bullet-active {
+  background: #fff !important;
+  border: 2px solid rgba(59, 130, 246, 0.7) !important;
+}
+
+/* Dots para carousels com fundo claro */
+.swiper-light-bg .swiper-pagination-bullet {
+  background: rgba(0, 0, 0, 0.3) !important;
+  border: 2px solid rgba(0, 0, 0, 0.2) !important;
+}
+
+.swiper-light-bg .swiper-pagination-bullet:hover {
+  background: rgba(0, 0, 0, 0.5) !important;
+}
+
+.swiper-light-bg .swiper-pagination-bullet-active {
+  background: #333 !important;
+  border: 2px solid rgba(59, 130, 246, 0.7) !important;
+}
+
+/* Responsividade para mobile */
+@media (max-width: 768px) {
+  .swiper-pagination-bullet {
+    width: 10px !important;
+    height: 10px !important;
+    margin: 0 4px !important;
+  }
+
+  .swiper-pagination {
+    bottom: 15px !important;
+  }
+}
+
+/* Custom styles for Swiper Navigation Arrows - Baseado na referência SASS */
+.swiper-button-next,
+.swiper-button-prev {
+  position: absolute !important;
+  top: 55% !important;
+  height: 50px !important;
+  width: 50px !important;
+  cursor: pointer !important;
+  font-size: 1.25rem !important;
+  text-align: center !important;
+  line-height: 50px !important;
+  background: #fff !important;
+  border-radius: 50% !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+  transform: translateY(-50%) !important;
+  transition: transform 0.1s linear !important;
+  z-index: 3 !important;
+  margin-top: 0 !important;
+  /* Resetar qualquer estilização de bibliotecas externas */
+  backdrop-filter: none !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  transform: translateY(-50%) scale(1.05) !important;
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  color: #6b7280 !important;
+  font-size: 1.25rem !important;
+  font-weight: bold !important;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+.swiper-button-next.swiper-button-disabled,
+.swiper-button-prev.swiper-button-disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.swiper-button-next.swiper-button-disabled:hover,
+.swiper-button-prev.swiper-button-disabled:hover {
+  transform: translateY(-50%) !important;
+}
+
+/* Sobrescrever qualquer classe específica que possa estar conflitando */
+.swiper-custom-arrows .swiper-button-next,
+.swiper-custom-arrows .swiper-button-prev {
+  background: #fff !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+}
+
+/* Sobrescrever especificamente divs com classes que seguem o padrão JSX */
+div[class*="jsx-"][class*="w-12"][class*="h-12"][class*="bg-primary"],
+.swiper-button-next div[class*="jsx-"],
+.swiper-button-prev div[class*="jsx-"],
+.swiper .swiper-button-next,
+.swiper .swiper-button-prev,
+/* Capturar qualquer div dentro de swiper que tenha classes de arrow */
+.swiper div[class*="w-12"][class*="h-12"],
+.swiper div[class*="rounded-full"][class*="flex"],
+.swiper div[class*="cursor-pointer"] {
+  position: absolute !important;
+  top: 55% !important;
+  height: 50px !important;
+  width: 50px !important;
+  cursor: pointer !important;
+  font-size: 1.25rem !important;
+  text-align: center !important;
+  line-height: 50px !important;
+  background: #fff !important;
+  border-radius: 50% !important;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+  transform: translateY(-50%) !important;
+  transition: transform 0.1s linear !important;
+  z-index: 3 !important;
+  margin-top: 0 !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Sobrescrever SVGs dentro das arrows */
+.swiper-button-next svg,
+.swiper-button-prev svg,
+.swiper div[class*="w-12"] svg,
+.swiper div[class*="rounded-full"] svg {
+  color: #6b7280 !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Specific positioning for custom arrows */
+.swiper-custom-arrows .swiper-button-next {
+  right: 20px;
+}
+
+.swiper-custom-arrows .swiper-button-prev {
+  left: 20px;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .swiper-custom-arrows .swiper-button-next {
+    right: 10px;
+  }
+
+  .swiper-custom-arrows .swiper-button-prev {
+    left: 10px;
+  }
+}
+
+/* Script CSS para forçar estilização das arrows do swiper */
+@media screen {
+  /* Garantir que todas as arrows do swiper sigam o padrão independente da origem */
+  [class*="swiper"] [class*="button-next"],
+  [class*="swiper"] [class*="button-prev"],
+  [class*="swiper"] div[class*="jsx-"]:not(.swiper-slide):not(.swiper-wrapper) {
+    position: absolute !important;
+    top: 55% !important;
+    height: 50px !important;
+    width: 50px !important;
+    cursor: pointer !important;
+    font-size: 1.25rem !important;
+    text-align: center !important;
+    line-height: 50px !important;
+    background: #fff !important;
+    border-radius: 50% !important;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.23) !important;
+    transform: translateY(-50%) !important;
+    transition: transform 0.1s linear !important;
+    z-index: 3 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+/* Custom animations for floating components */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-slow {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-3px);
+  }
+  60% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes pulse-complete {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(34, 197, 94, 0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 2s infinite;
+}
+
+.animate-pulse-complete {
+  animation: pulse-complete 2s infinite;
+}
+
+/* Animações para o FloatingWhatsApp */
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.1;
+  }
+  100% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}
+
+.animate-ping-slow {
+  animation: ping-slow 2s ease-out infinite;
+}
+
+/* Custom Swiper Pagination Styles */
+.custom-pagination .swiper-pagination-bullet {
+  width: 12px !important;
+  height: 12px !important;
+  background-color: #cbd5e1 !important;
+  opacity: 1 !important;
+  margin: 0 4px !important;
+}
+
+.custom-pagination .swiper-pagination-bullet-active {
+  background-color: #3b82f6 !important;
+}
